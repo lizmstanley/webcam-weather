@@ -7,10 +7,10 @@ maintainers = [{name="Liz Stanley"}]
 readme = "README.md"
 requires-python = ">=3.14,<4.0"
 dependencies = [
-    "python-dotenv>=1.2.1",
+    "python-dotenv>=1.2.4",
     "toml>=0.10.2",
-    "weewx>=5.2.0",
-    "requests>=2.32.5"
+    "weewx>=5.6.0",
+    "requests>=2.34.2"
 ]
 
 [build-system]

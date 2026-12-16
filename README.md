@@ -41,8 +41,14 @@ and maybe some cool birds too!
 ## Testing the service with your camera before deploying in weewx
 You don't have to run this setup to use the service in weewx, but if you would like to run a test before deploying it in weewx, follow these steps:
 
-1. `source ./setup.sh` in the root of the project.
+1. `source ./setup.sh` in the root of the project. It:
+   1. installs [pyenv](https://github.com/pyenv/pyenv) if it is not on your PATH or in `~/.pyenv`;
+   1. installs the Python version in `.python-version` and builds `.venv` from it, rebuilding `.venv` if it holds another version or a broken interpreter;
+   1. installs Poetry 2.5.3 in `.venv` and the dependencies pinned in `poetry.lock`;
+   1. copies `sample.env` to `.env` if `.env` does not exist.
 1. `python axis_camera_overlay/test_service.py`
+
+To change a dependency, edit `pyproject.toml`, then run `poetry lock` and commit `poetry.lock`.
 
 ## Setup in weewx
 1. For weewx running on another server:
